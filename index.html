@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerennil Soylu - HR Board Candidate</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* --- GENERAL SETTINGS --- */
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #fefbac; /* Background Color */
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #1f1e2a; /* Text Color */
+    overflow-x: hidden;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* --- GAME CARD DESIGN --- */
+  .game-card {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 450px;
+    min-height: 550px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(31, 30, 42, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  /* --- TYPOGRAPHY --- */
+  h1 { font-weight: 700; font-size: 2rem; margin-bottom: 10px; color: #1f1e2a; }
+  h2 { font-weight: 700; font-size: 1.5rem; margin-bottom: 20px; }
+  
+  .question-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    color: #1f1e2a;
+  }
+
+  p { font-size: 1rem; line-height: 1.6; margin-bottom: 25px; color: #555; }
+
+  /* --- BUTTONS --- */
+  .btn-container { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+
+  .game-btn {
+    background-color: #1f1e2a;
+    color: #ffffff;
+    border: none;
+    padding: 16px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 100%;
+  }
+
+  .game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: #353346;
+  }
+
+  .start-btn { background-color: #FF5757; font-size: 1.1rem; }
+  .start-btn:hover { background-color: #ff7b7b; }
+
+  /* --- SECTIONS --- */
+  .section { display: none; animation: fadeIn 0.5s ease-in-out; width: 100%; }
+  #intro { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- PROFILE IMAGE STYLE --- */
+  .profile-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%; /* Makes it round */
+    border: 5px solid #fefbac; /* Matches background */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* --- SUCCESS SCREEN --- */
+  .success-highlight {
+    color: #FF5757;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: block;
+    margin-top: 10px;
+  }
+
+  /* --- ERROR TOAST --- */
+  #error-toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background-color: #FF5757; color: white; padding: 12px 24px;
+    border-radius: 50px; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0; transition: opacity 0.3s ease-in-out; z-index: 100;
+    pointer-events: none; text-align: center; font-size: 0.9rem;
+  }
+  #error-toast.show { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="game-card">
+
+    <div id="intro" class="section">
+      <h1>HR Challenge 🇦🇿</h1>
+      <p>Do you share <strong>Jerennil's</strong> vision for a professional and transparent EYP?</p>
+      <p>Test your knowledge on her manifesto!</p>
+      <button class="game-btn start-btn" onclick="nextSection('q1')">Start the Challenge! 🚀</button>
+    </div>
+
+    <div id="q1" class="section">
+      <p class="question-text">Scenario 1: Interviews<br>
+      You realize applicants are giving rehearsed, memorized answers because the questions haven't changed since 2022. What is your solution?</p>
+      <div class="btn-container">
+        <button class="game-btn" onclick="wrongAnswer()">Keep the traditional questions to ensure consistency.</button>
+        <button class="game-btn" onclick="correctAnswer('q2')">Introduce a "Rotating Competency-Based Question Bank" to evaluate holistically.</button>
+      </div>
+    </div>
+
+    <div id="q2" class="section">
+      <p class="question-text">Scenario 2: Timeline Crisis<br>
+      A session is approaching. To ensure quality and avoid burnout, when should the Head Organisers be selected ideally?</p>
+      <div class="btn-container">
+        <button class="game-btn" onclick="correctAnswer('q3')">At least 3 months in advance.</button>
+        <button class="game-btn" onclick="wrongAnswer()">1 month before is enough if they work hard.</button>
+      </div>
+    </div>
+
+    <div id="q3" class="section">
+      <p class="question-text">Scenario 3: Data Privacy<br>
+      An organizer needs to share a participant's emergency contact (e.g., mother's phone number). How should this data be handled?</p>
+      <div class="btn-container">
+        <button class="game-btn" onclick="wrongAnswer()">Share it quickly via WhatsApp groups.</button>
+        <button class="game-btn" onclick="finishGame()">Store strictly on EYP Drive and delete 6 months after the session.</button>
+      </div>
+    </div>
+
+    <div id="success" class="section">
+      <h2>Perfect Vision! 🎉</h2>
+      <p>
+        You truly understand the value of professionalism!
+        <span class="success-highlight">
+        You have the same motto with JERENNIL SOYLU!
+        </span>
+      </p>
+      
+      <div class="profile-container">
+        <img src="jerennil.jpg" alt="Jerennil Soylu" class="profile-img">
+      </div>
+      
+      <p style="margin-top: 20px;">Vote for <strong>Transparency & Standards!</strong></p>
+    </div>
+
+  </div>
+
+  <div id="error-toast">Not Jerennil's vision! Try again. 🤔</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+  function nextSection(sectionId) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+  }
+
+  function correctAnswer(nextId) { nextSection(nextId); }
+
+  function wrongAnswer() {
+    const toast = document.getElementById('error-toast');
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 2000);
+  }
+
+  function finishGame() {
+    nextSection('success');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    var duration = 3 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+    function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+    var interval = setInterval(function() {
+      var timeLeft = animationEnd - Date.now();
+      if (timeLeft <= 0) { return clearInterval(interval); }
+      var particleCount = 50 * (timeLeft / duration);
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
